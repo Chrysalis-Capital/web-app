@@ -4,6 +4,8 @@ on:
   push:
     branches:
       - main
+      - feature/staging-ci-cd
+
   workflow_dispatch:
 
 permissions:
@@ -36,7 +38,7 @@ jobs:
       - name: Set up Google Cloud SDK
         uses: google-github-actions/setup-gcloud@v3
 
-      # Configure Docker authentication on GitHub runner
+      #  Configure Docker authentication on GitHub runner
       - name: Authenticate Docker to Artifact Registry
         run: |
           gcloud auth configure-docker \
@@ -48,7 +50,7 @@ jobs:
         run: |
           set -euo pipefail
 
-          IMAGE_URI="${GAR_LOCATION}-docker.pkg.dev/${GCP_PROJECT_ID}/${GAR_DEV_REPOSITORY}/mifos-web-app:${GITHUB_SHA}"
+          IMAGE_URI="${GAR_LOCATION}-docker.pkg.dev/chrysalis-staging-512515/chrysalis-staging/mifos-web-app:${GITHUB_SHA}"
 
           echo "uri=${IMAGE_URI}" >> "$GITHUB_OUTPUT"
 
