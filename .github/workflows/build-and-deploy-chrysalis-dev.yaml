@@ -50,9 +50,7 @@ jobs:
         run: |
           set -euo pipefail
 
-#          IMAGE_URI="${GAR_LOCATION}-docker.pkg.dev/${GCP_PROJECT_ID}/${GAR_DEV_REPOSITORY}/mifos-web-app:${GITHUB_SHA}"
           IMAGE_URI="${GAR_LOCATION}-docker.pkg.dev/chrysalis-staging-512515/chrysalis-staging/mifos-web-app:${GITHUB_SHA}"
-
 
           echo "uri=${IMAGE_URI}" >> "$GITHUB_OUTPUT"
 
