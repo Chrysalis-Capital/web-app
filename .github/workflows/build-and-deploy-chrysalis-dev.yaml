@@ -61,6 +61,8 @@ jobs:
         run: |
           set -euo pipefail
 
+          echo "Building and pushing image: $IMAGE_URI"
+
           docker build \
             --file Dockerfile \
             --tag "$IMAGE_URI" \
