@@ -41,6 +41,12 @@ jobs:
       #  Configure Docker authentication on GitHub runner
       - name: Authenticate Docker to Artifact Registry
         run: |
+          gcloud compute ssh "$GCE_DEV_INSTANCE" \
+            --project="$GCP_PROJECT_ID" \
+            --zone="$GCE_DEV_ZONE" \
+            --tunnel-through-iap \
+            --command="whoami"
+
           gcloud auth configure-docker \
             "${GAR_LOCATION}-docker.pkg.dev" \
             --quiet
@@ -50,7 +56,7 @@ jobs:
         run: |
           set -euo pipefail
 
-          IMAGE_URI="${GAR_LOCATION}-docker.pkg.dev/chrysalis-staging-512515/chrysalis-staging/mifos-web-app:${GITHUB_SHA}"
+          IMAGE_URI="${GAR_LOCATION}-docker.pkg.dev/${GCP_PROJECT_ID}/${GAR_DEV_REPOSITORY}/mifos-web-app:${GITHUB_SHA}"
 
           echo "uri=${IMAGE_URI}" >> "$GITHUB_OUTPUT"
 
