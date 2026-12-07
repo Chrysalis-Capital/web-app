@@ -115,7 +115,7 @@ jobs:
         run: |
           set -euo pipefail
 
-          gcloud compute scp docker-compose.yml \
+          gcloud compute scp docker-compose-chrysalis-staging.yaml \
             "$GCE_DEV_INSTANCE:${DEPLOY_PATH}/docker-compose.yml" \
             --project="$GCP_PROJECT_ID" \
             --zone="$GCE_DEV_ZONE" \
