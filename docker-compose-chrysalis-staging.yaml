@@ -9,6 +9,8 @@ services:
       - "--port=5432"
       - "--private-ip"
       - "CLOUDSQL_INSTANCE_CONNECTION_NAME_PLACEHOLDER"
+    volumes:
+      - ./config/e2e/cloudsql-client.json:/config/cloudsql-client.json:ro
     expose:
       - "5432"
 
